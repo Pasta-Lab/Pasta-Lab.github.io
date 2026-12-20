@@ -1,6 +1,17 @@
+# build output
+build
+.svelte-kit
+
+# dependencies
+node_modules
+
+# env
+*.local
+
+# logs
+pnpm-debug.log*
+
+# macOS-specific files
 .DS_Store
-*.log
-__pycache__/
-*.py[cod]
-node_modules/
-*.b
+
+data/generated

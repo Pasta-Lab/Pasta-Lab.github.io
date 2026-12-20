@@ -1,0 +1,36 @@
+// @ts-nocheck
+export function parsePeople(source) {
+  const faculty = [];
+  const students = [];
+
+  const facultyBlocks = source.split(/^###\s+/m).slice(1);
+  facultyBlocks.forEach((block) => {
+    const newline = block.indexOf('\n');
+    const name = block.slice(0, newline).trim();
+    const meta = {};
+    block.slice(newline + 1).split('\n').forEach((line) => {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('-')) return;
+      const at = trimmed.indexOf(':');
+      if (at === -1) return;
+      const key = trimmed.slice(0, at).trim().toLowerCase();
+      const value = trimmed.slice(at + 1).trim();
+      if (key && value) meta[key] = value;
+    });
+    if (name && meta.photo) faculty.push({ name, ...meta });
+  });
+
+  const studentSection = source.split(/^##\s+Students\s*$/m)[1] || '';
+  studentSection.split('\n').forEach((line) => {
+    const match = line.trim().match(/^-\s+(.+)$/);
+    if (!match) return;
+    const parts = match[1].split('|').map((part) => part.trim());
+    students.push({
+      name: parts[0] || '',
+      affiliation: parts[1] || '',
+      note: parts[2] || '',
+    });
+  });
+
+  return { faculty, students };
+}

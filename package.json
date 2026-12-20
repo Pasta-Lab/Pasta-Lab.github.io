@@ -2,11 +2,49 @@
   "name": "pasta-lab-site",
   "private": true,
   "type": "module",
-  "description": "Pasta Lab website. No build step; this file exists so the CI checker can import the site's own parsers.",
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.10.0",
   "scripts": {
-    "check": "node scripts/check-data.mjs && node scripts/check-pages.mjs",
-    "check:data": "node scripts/check-data.mjs",
-    "check:pages": "node scripts/check-pages.mjs",
-    "serve": "python3 -m http.server 8000"
+    "build": "vite build",
+    "check": "node scripts/md2json.mjs && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:data": "node scripts/md2json.mjs && node scripts/check-data.mjs",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "dev": "vite dev",
+    "lint": "eslint --flag unstable_ts_config .",
+    "lint:fix": "eslint --flag unstable_ts_config . --fix",
+    "md2json": "node scripts/md2json.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^3.16.0",
+    "@importantimport/eslint-config": "1.0.0-alpha.2",
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.70.3",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^20.19.43",
+    "eslint": "^9.39.5",
+    "eslint-plugin-svelte": "^3.23.0",
+    "katex": "^0.19.1",
+    "postcss": "^8.5.28",
+    "postcss-lightningcss": "^0.7.0",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.7.6",
+    "svelte-eslint-parser": "^1.8.1",
+    "tailwindcss": "^3.4.19",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@babel/core": "^7.29.6",
+      "cookie": "^0.7.0",
+      "deepmerge-ts": "^8.0.0",
+      "esbuild": "^0.25.0",
+      "eslint-plugin-perfectionist": "3.9.1",
+      "jiti": "^2.7.0",
+      "sharp": "^0.35.4"
+    }
   }
 }

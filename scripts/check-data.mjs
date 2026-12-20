@@ -8,13 +8,9 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 
-import { parseBibtex } from '../js/bibtex.js';
-import { DOMAIN_IDS, domainsOf, venueDomains } from '../js/domains.js';
-import { PIS, BIB_FILES } from '../js/lab.js';
-import { parseNews } from '../js/news.js';
-import { parseProjects } from '../js/projects.js';
-import { parsePeople } from '../js/people.js';
-import { parseOpenings } from '../js/openings.js';
+import { parseBibtex } from '../src/lib/server/data/bibtex.js';
+import { DOMAIN_IDS, domainsOf, venueDomains } from '../src/lib/server/data/domains.js';
+import { PIS, BIB_FILES, STYLES } from '../src/lib/server/data/lab.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -74,7 +70,7 @@ for (const path of BIB_FILES) {
       fail(
         at,
         `no research domain. Venue "${entry.venue}" is not in the table in ` +
-          'js/domains.js, so add it there or set domain = {…} on this entry',
+          'src/lib/server/data/domains.js, so add it there or set domain = {…} on this entry',
       );
     }
 
@@ -92,90 +88,148 @@ for (const path of BIB_FILES) {
   }
 }
 
-/* --- News ----------------------------------------------------------------- */
-
-const newsSource = read('data/news.md');
-const news = parseNews(newsSource);
-if (!news.length) fail('data/news.md', 'no items were parsed');
-
-for (const line of newsSource.split('\n')) {
-  if (!line.startsWith('- ')) continue; // indented lines are the format example
-  if (/^-\s*\*?\s*`\d{4}-\d{2}(-\d{2})?`/.test(line)) continue;
-  fail('data/news.md', `bullet has no \`YYYY-MM-DD\` date: ${line.trim().slice(0, 60)}`);
-}
-
-for (const item of news) {
-  if (item.month < 1 || item.month > 12) fail('data/news.md', `month ${item.month} is out of range`);
-  if (!item.body.trim()) fail('data/news.md', `item ${item.year}-${item.month} has no text`);
-}
-
-/* --- Projects ------------------------------------------------------------- */
-
-const projectSource = read('data/projects.md');
-const projects = parseProjects(projectSource);
-if (!projects.length) fail('data/projects.md', 'no projects were parsed');
-
-const projectHeadings = (projectSource.match(/^##\s+(.+)$/gm) || []).length;
-if (projectHeadings !== projects.length) {
-  fail(
-    'data/projects.md',
-    `${projectHeadings} "##" headings but only ${projects.length} parsed, check that each has a tagline`,
-  );
-}
-
-for (const project of projects) {
-  const at = `data/projects.md [${project.title}]`;
-  if (!project.body.trim()) fail(at, 'has no description below the --- line');
-  for (const link of project.links) {
-    if (!/^https?:\/\//i.test(link.href)) fail(at, `link "${link.label}" is not absolute`);
+function readJson(path) {
+  try {
+    return JSON.parse(read(path));
+  } catch (error) {
+    fail(path, `is not valid JSON (${error.message})`);
+    return null;
   }
 }
 
-/* --- People --------------------------------------------------------------- */
+const isUrl = (value) => typeof value === 'string' && /^https?:\/\//i.test(value);
 
-const { faculty, students } = parsePeople(read('data/people.md'));
-if (faculty.length !== PIS.length) {
-  fail(
-    'data/people.md',
-    `${faculty.length} faculty but js/lab.js lists ${PIS.length}, keep the two in step`,
-  );
-}
-
-const STYLES = ['chibi-v2', 'lego', 'minecraft'];
-for (const person of faculty) {
-  const at = `data/people.md [${person.name}]`;
-  if (!person.role) fail(at, 'missing role');
-  if (!person.affiliation) fail(at, 'missing affiliation');
-  if (!person.website) fail(at, 'missing website');
-  for (const style of STYLES) {
-    const path = `assets/people/${person.photo}-${style}.webp`;
-    if (!asset(path)) fail(at, `portrait not found: ${path}`);
+function checkFields(at, object, spec) {
+  if (!object || typeof object !== 'object' || Array.isArray(object)) {
+    fail(at, 'is not an object');
+    return;
   }
-}
-
-if (!students.length) fail('data/people.md', 'no students were parsed');
-for (const student of students) {
-  if (!student.affiliation) {
-    fail('data/people.md', `student "${student.name}" has no affiliation after the | separator`);
+  for (const key of Object.keys(object)) {
+    if (!(key in spec)) fail(at, `unknown field "${key}", expected one of ${Object.keys(spec).join(', ')}`);
   }
-  for (const field of [student.name, student.note]) {
-    for (const link of field.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
-      if (!/^https?:\/\//i.test(link[1])) {
-        fail('data/people.md', `"${student.name}" has a link that is not an absolute URL: ${link[1]}`);
-      }
+  for (const [key, [type, required]] of Object.entries(spec)) {
+    const value = object[key];
+    if (value === undefined || value === '') {
+      if (required) fail(at, `missing ${key}`);
+      continue;
+    }
+    const ok = {
+      string: () => typeof value === 'string',
+      number: () => typeof value === 'number',
+      boolean: () => typeof value === 'boolean',
+      array: () => Array.isArray(value),
+      url: () => isUrl(value),
+      'string[]': () => Array.isArray(value) && value.every((v) => typeof v === 'string'),
+      links: () => Array.isArray(value) && value.every((l) => l && typeof l.label === 'string' && isUrl(l.href)),
+    }[type]();
+    if (!ok) {
+      const expected = { url: 'an absolute http(s) URL', links: 'a list of { "label", "href" } with absolute URLs' }[type] || type;
+      fail(at, `${key} should be ${expected}`);
     }
   }
 }
 
-/* --- Openings ------------------------------------------------------------- */
-
-const openings = parseOpenings(read('data/openings.md'));
-if (!openings.length) fail('data/openings.md', 'no openings were parsed');
-for (const opening of openings) {
-  if (!opening.about) {
-    fail('data/openings.md', `"${opening.role}" has no description after the second | separator`);
+function checkInlineLinks(at, text) {
+  if (typeof text !== 'string') return;
+  for (const link of text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    if (!isUrl(link[1])) fail(at, `link is not an absolute http(s) URL: ${link[1]}`);
   }
 }
+
+function checkList(path, value) {
+  if (!Array.isArray(value)) {
+    if (value !== null) fail(path, 'should be a JSON array');
+    return [];
+  }
+  if (!value.length) fail(path, 'is empty');
+  return value;
+}
+
+/* --- News ----------------------------------------------------------------- */
+
+const news = checkList('data/news.md', readJson('data/generated/news.json'));
+news.forEach((item, i) => {
+  const at = `data/news.md [${item?.date ?? i}]`;
+  checkFields(at, item, { date: ['string', true], pinned: ['boolean', false], text: ['string', true] });
+  const m = typeof item?.date === 'string' && item.date.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+  if (item?.date && !m) fail(at, `date "${item.date}" should be YYYY-MM-DD or YYYY-MM`);
+  if (m && (Number(m[2]) < 1 || Number(m[2]) > 12)) fail(at, `month ${m[2]} is out of range`);
+  if (m && m[3] && (Number(m[3]) < 1 || Number(m[3]) > 31)) fail(at, `day ${m[3]} is out of range`);
+  checkInlineLinks(at, item?.text);
+});
+
+/* --- Projects ------------------------------------------------------------- */
+
+const projects = checkList('data/projects.md', readJson('data/generated/projects.json'));
+projects.forEach((project, i) => {
+  const at = `data/projects.md [${project?.title ?? i}]`;
+  checkFields(at, project, {
+    title: ['string', true],
+    tagline: ['string', true],
+    status: ['string', false],
+    year: ['number', false],
+    tags: ['string[]', false],
+    links: ['links', false],
+    people: ['string[]', false],
+    partners: ['string[]', false],
+    description: ['string', true],
+  });
+  checkInlineLinks(at, project?.description);
+});
+
+/* --- People --------------------------------------------------------------- */
+
+const peopleData = readJson('data/generated/people.json');
+if (peopleData) checkFields('data/people.md', peopleData, { faculty: ['array', true], students: ['array', true] });
+const faculty = checkList('data/people.md faculty', peopleData?.faculty);
+const students = checkList('data/people.md students', peopleData?.students);
+
+if (faculty.length !== PIS.length) {
+  fail(
+    'data/people.md',
+    `${faculty.length} faculty but src/lib/server/data/lab.js lists ${PIS.length}, keep the two in step`,
+  );
+}
+
+for (const person of faculty) {
+  const at = `data/people.md [${person?.name}]`;
+  checkFields(at, person, {
+    name: ['string', true],
+    role: ['string', true],
+    affiliation: ['string', true],
+    department: ['string', false],
+    photo: ['string', true],
+    website: ['url', true],
+    scholar: ['url', false],
+    github: ['url', false],
+    interests: ['string', false],
+  });
+  if (typeof person?.photo !== 'string') continue;
+  for (const style of STYLES) {
+    const path = `static/assets/people/${person.photo}-${style.id}.webp`;
+    if (!asset(path)) fail(at, `portrait not found: ${path}`);
+  }
+}
+
+for (const student of students) {
+  const at = `data/people.md [${student?.name}]`;
+  checkFields(at, student, {
+    name: ['string', true],
+    website: ['url', false],
+    affiliation: ['string', true],
+    note: ['string', false],
+  });
+  checkInlineLinks(at, student?.note);
+}
+
+/* --- Openings ------------------------------------------------------------- */
+
+const openings = checkList('data/openings.md', readJson('data/generated/openings.json'));
+openings.forEach((opening, i) => {
+  const at = `data/openings.md [${opening?.role ?? i}]`;
+  checkFields(at, opening, { role: ['string', true], affiliation: ['string', true], description: ['string', true] });
+  checkInlineLinks(at, opening?.description);
+});
 
 /* --- Report --------------------------------------------------------------- */
 
