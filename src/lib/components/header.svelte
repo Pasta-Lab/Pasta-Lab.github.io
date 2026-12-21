@@ -6,7 +6,7 @@
   export let path: string
 </script>
 
-<header class='w-full border-b-2 border-base-content/10'>
+<header class='mx-auto w-full max-w-site border-b-2 border-base-content/10'>
   <div class='navbar'>
     <div class='flex-1'>
       <a class='btn btn-ghost whitespace-nowrap text-lg normal-case' href='/'>
@@ -26,14 +26,21 @@
       {/if}
     </div>
     <div class='flex-none'>
+      {#if headerConfig.affiliations}
+        {#each headerConfig.affiliations as { alt, height, link, src, width }}
+          <a class='btn btn-ghost px-2' href={link} rel='noopener noreferrer' target='_blank'>
+            <img {alt} {height} {src} {width} />
+          </a>
+        {/each}
+      {/if}
       {#if headerConfig.github}
         <a aria-label='{site.title} on GitHub' class='btn btn-square btn-ghost' href={headerConfig.github} rel='noopener noreferrer' target='_blank'>
-          <SvgIcon name='github' />
+          <SvgIcon name='lucide:github' />
         </a>
       {/if}
       <button aria-label='Switch theme' class='btn btn-square btn-ghost' data-theme-toggle type='button'>
-        <SvgIcon class='dark:hidden' name='sun' />
-        <SvgIcon class='hidden dark:block' name='moon' />
+        <SvgIcon class='dark:hidden' name='heroicons:sun' />
+        <SvgIcon class='hidden dark:block' name='heroicons:moon' />
       </button>
     </div>
   </div>

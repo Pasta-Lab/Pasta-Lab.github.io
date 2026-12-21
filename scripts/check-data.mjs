@@ -180,7 +180,7 @@ projects.forEach((project, i) => {
 /* --- People --------------------------------------------------------------- */
 
 const peopleData = readJson('data/generated/people.json');
-if (peopleData) checkFields('data/people.md', peopleData, { faculty: ['array', true], students: ['array', true] });
+if (peopleData) checkFields('data/people.md', peopleData, { faculty: ['array', true], students: ['array', true], former: ['array', false] });
 const faculty = checkList('data/people.md faculty', peopleData?.faculty);
 const students = checkList('data/people.md students', peopleData?.students);
 
@@ -199,11 +199,15 @@ for (const person of faculty) {
     affiliation: ['string', true],
     department: ['string', false],
     photo: ['string', true],
+    avatar: ['string', false],
     website: ['url', true],
     scholar: ['url', false],
     github: ['url', false],
     interests: ['string', false],
   });
+  if (typeof person?.avatar === 'string' && !asset(`static/assets/people/${person.avatar}`)) {
+    fail(at, `avatar not found: static/assets/people/${person.avatar}`);
+  }
   if (typeof person?.photo !== 'string') continue;
   for (const style of STYLES) {
     const path = `static/assets/people/${person.photo}-${style.id}.webp`;
@@ -211,15 +215,20 @@ for (const person of faculty) {
   }
 }
 
-for (const student of students) {
+const former = Array.isArray(peopleData?.former) ? peopleData.former : [];
+for (const student of [...students, ...former]) {
   const at = `data/people.md [${student?.name}]`;
   checkFields(at, student, {
     name: ['string', true],
     website: ['url', false],
     affiliation: ['string', true],
     note: ['string', false],
+    photo: ['string', false],
   });
   checkInlineLinks(at, student?.note);
+  if (typeof student?.photo === 'string' && !asset(`static/assets/people/${student.photo}`)) {
+    fail(at, `photo not found: static/assets/people/${student.photo}`);
+  }
 }
 
 /* --- Openings ------------------------------------------------------------- */

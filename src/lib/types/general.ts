@@ -4,6 +4,13 @@ export interface HeadConfig {
 }
 
 export interface HeaderConfig {
+  affiliations?: {
+    alt: string
+    height: number
+    link: string
+    src: string
+    width: number
+  }[]
   github?: string
   logo?: {
     height: number
@@ -24,21 +31,42 @@ export interface FooterConfig {
   columns?: {
     heading?: string
     rows: {
-      icon?: 'github'
+      icon?: string
       parts: {
         link?: string
         text: string
       }[]
     }[]
   }[]
+  note?: string
+  since?: string
+  slogan?: string
+}
+
+export interface ProfileConfig {
+  links?: {
+    icon?: string
+    link: string
+    text: string
+  }[]
   logo?: {
     height: number
     src: string
     width: number
   }
-  note?: string
-  since?: string
-  slogan?: string
+}
+
+export interface HomeConfig {
+  contact?: {
+    body: string
+    title: string
+  }
+  former?: string
+  people?: string
+  sections?: {
+    body: string
+    title: string
+  }[]
 }
 
 export interface DateConfig { locales: string, options: Intl.DateTimeFormatOptions }

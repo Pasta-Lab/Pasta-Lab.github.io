@@ -34,22 +34,25 @@ function news(source, fail) {
 }
 
 function people(source, fail) {
-  const { faculty, students } = parsePeople(source);
+  const { faculty, students, former } = parsePeople(source);
   const headings = (source.match(/^###\s+(.+)$/gm) || []).length;
   if (headings !== faculty.length) {
     fail(`${headings} "###" faculty headings but only ${faculty.length} parsed, check that each has a photo`);
   }
+  const member = (s) => {
+    const m = s.name.match(LINK);
+    return {
+      name: m ? m[1] : s.name,
+      ...(m ? { website: m[2] } : {}),
+      affiliation: s.affiliation,
+      ...(s.note ? { note: s.note } : {}),
+      ...(s.photo ? { photo: s.photo } : {}),
+    };
+  };
   return {
     faculty,
-    students: students.map((s) => {
-      const m = s.name.match(LINK);
-      return {
-        name: m ? m[1] : s.name,
-        ...(m ? { website: m[2] } : {}),
-        affiliation: s.affiliation,
-        ...(s.note ? { note: s.note } : {}),
-      };
-    }),
+    students: students.map(member),
+    former: former.map(member),
   };
 }
 
@@ -86,7 +89,7 @@ const CONVERTERS = { news, people, projects, openings };
 
 const TEXT_FIELDS = {
   news: (v) => v.map((n) => [n.date, n.text]),
-  people: (v) => v.students.map((s) => [s.name, s.note]),
+  people: (v) => [...v.students, ...v.former].map((s) => [s.name, s.note]),
   projects: (v) => v.flatMap((p) => [[p.title, p.tagline], [p.title, p.description]]),
   openings: (v) => v.map((o) => [o.role, o.description]),
 };

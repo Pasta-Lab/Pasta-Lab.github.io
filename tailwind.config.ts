@@ -24,6 +24,9 @@ export default {
   plugins: [typography, daisyui],
   theme: {
     extend: {
+      maxWidth: {
+        site: '70rem',
+      },
       fontFamily: {
         sans: ['Barlow', ...defaultTheme.fontFamily.sans],
       },

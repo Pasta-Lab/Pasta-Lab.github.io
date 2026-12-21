@@ -1,16 +1,47 @@
-import type { DateConfig, FooterConfig, HeadConfig, HeaderConfig } from '$lib/types/general'
+import type { DateConfig, FooterConfig, HeadConfig, HeaderConfig, HomeConfig, ProfileConfig } from '$lib/types/general'
 
 import { site } from '$lib/config/site'
+
+const links = {
+  dap: { icon: 'lucide:globe', link: 'https://daplab.cs.columbia.edu/', text: 'DAP Lab' },
+  github: { icon: 'lucide:github', link: 'https://github.com/Pasta-Lab', text: 'Pasta-Lab' },
+  tupl: { icon: 'lucide:globe', link: 'https://tupl.cs.tufts.edu/', text: 'TuPL' },
+}
+
+const logo = {
+  height: 26,
+  src: '/assets/brand/mark-128.webp',
+  width: 38,
+}
 
 export const head: HeadConfig = {}
 
 export const header: HeaderConfig = {
-  github: 'https://github.com/Pasta-Lab',
-  logo: {
-    height: 26,
-    src: '/assets/brand/mark-128.webp',
-    width: 38,
-  },
+  affiliations: [
+    {
+      alt: 'Columbia University',
+      height: 26,
+      link: 'https://www.columbia.edu/',
+      src: '/assets/logos/columbia.svg',
+      width: 170,
+    },
+    {
+      alt: 'Tufts University',
+      height: 26,
+      link: 'https://www.tufts.edu/',
+      src: '/assets/logos/tufts.svg',
+      width: 60,
+    },
+    {
+      alt: 'UCLA',
+      height: 26,
+      link: 'https://www.ucla.edu/',
+      src: '/assets/logos/ucla.svg',
+      width: 79,
+    },
+  ],
+  github: links.github.link,
+  logo,
   nav: [
     {
       link: '/research/',
@@ -19,10 +50,6 @@ export const header: HeaderConfig = {
     {
       link: '/publications/',
       text: 'Publications',
-    },
-    {
-      link: '/people/',
-      text: 'People',
     },
     {
       link: '/news/',
@@ -56,28 +83,44 @@ export const footer: FooterConfig = {
       ],
     },
     {
-      heading: 'Elsewhere',
+      heading: 'Links',
       rows: [
-        {
-          icon: 'github',
-          parts: [{ link: 'https://github.com/Pasta-Lab', text: 'Pasta-Lab' }],
-        },
-        {
-          parts: [{ link: 'https://daplab.cs.columbia.edu/', text: 'DAP Lab' }],
-        },
-        {
-          parts: [{ link: 'https://tupl.cs.tufts.edu/', text: 'TuPL' }],
-        },
+        { icon: links.github.icon, parts: [{ link: links.github.link, text: links.github.text }] },
+        { icon: links.dap.icon, parts: [{ link: links.dap.link, text: links.dap.text }] },
+        { icon: links.tupl.icon, parts: [{ link: links.tupl.link, text: links.tupl.text }] },
       ],
     },
   ],
-  logo: {
-    height: 26,
-    src: '/assets/brand/mark-128.webp',
-    width: 38,
-  },
   note: 'Columbia University, Tufts University, and UCLA.',
   slogan: site.subtitle,
+}
+
+export const profile: ProfileConfig = {
+  links: [links.github, links.dap, links.tupl],
+  logo,
+}
+
+export const home: HomeConfig = {
+  contact: {
+    body: 'Contact test.',
+    title: 'Contact Us',
+  },
+  former: 'Former Members',
+  people: 'People',
+  sections: [
+    {
+      body: 'Test **body** with $x^2$.',
+      title: 'Our Work',
+    },
+    {
+      body: '',
+      title: 'Topics of Study',
+    },
+    {
+      body: '',
+      title: 'FAQ',
+    },
+  ],
 }
 
 export const date: DateConfig = {

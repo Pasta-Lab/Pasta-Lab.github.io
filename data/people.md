@@ -22,6 +22,7 @@ role: Assistant Professor
 affiliation: Columbia University
 department: Department of Computer Science
 photo: zhuo-zhang
+avatar: zhuo-zhang-photo.webp
 website: https://zzhang.xyz/
 scholar: https://scholar.google.com/citations?user=9kwvR6sAAAAJ
 github: https://github.com/ZhangZhuoSJTU
@@ -33,6 +34,7 @@ role: Assistant Professor
 affiliation: Tufts University
 department: Department of Computer Science
 photo: guannan-wei
+avatar: guannan-wei-photo.webp
 website: https://continuation.passing.style/
 scholar: https://scholar.google.com/citations?user=b_6L2goAAAAJ
 github: https://github.com/Kraks
@@ -44,12 +46,14 @@ role: Assistant Professor
 affiliation: University of California, Los Angeles
 department: Department of Computer Science
 photo: robin-ding
+avatar: robin-ding-photo.webp
 website: https://yrbding.github.io/
 scholar: https://scholar.google.com/citations?user=lmgRCxkAAAAJ
 interests: Language models and agentic AI for software engineering and security
 
 ## Students
 
+- Ruoqi Li | Tufts University | | generic.svg
 - [Dinghong Zhong](https://butter-xz.com/) | Tufts University
 - Ruoqi Li | Tufts University
 - [Jonah Weinbaum](https://jonahweinbaum.github.io/) | Tufts University | co-advised with [Jeff Foster](https://www.cs.tufts.edu/~jfoster/)
@@ -70,3 +74,7 @@ interests: Language models and agentic AI for software engineering and security
 - [Jeremy Spence](https://jeremy-dev.surge.sh/) | Undergraduate researcher at Columbia University
 - Niranjan Mediratta | Undergraduate researcher at Columbia University
 - Mehdi Shakibapour | Undergraduate researcher at Columbia University
+
+## Former Members
+
+- [Test Alum](https://example.org) | UCLA | | generic.svg

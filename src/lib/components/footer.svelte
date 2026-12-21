@@ -6,15 +6,10 @@
   const year = new Date().toJSON().substring(0, 4)
 </script>
 
-<footer class='w-full bg-base-300 p-8 text-sm leading-5 text-base-content/80 shadow-inner'>
-  <div class='mx-auto grid w-full max-w-screen-md place-items-start gap-y-6'>
+<footer class='mx-auto w-full max-w-site bg-base-300 p-8 text-sm leading-5 text-base-content/80 shadow-inner'>
+  <div class='grid w-full place-items-start gap-y-6'>
     <div class='grid gap-2'>
-      <a class='flex items-center gap-2 font-medium text-base-content' href='/'>
-        {#if footerConfig.logo}
-          <img alt='' height={footerConfig.logo.height} src={footerConfig.logo.src} width={footerConfig.logo.width} />
-        {/if}
-        <span>{site.title}</span>
-      </a>
+      <p class='font-medium text-base-content'>{site.title}</p>
       {#if footerConfig.slogan}
         <p>{footerConfig.slogan}</p>
       {/if}
