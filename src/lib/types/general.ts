@@ -4,6 +4,12 @@ export interface HeadConfig {
 }
 
 export interface HeaderConfig {
+  github?: string
+  logo?: {
+    height: number
+    src: string
+    width: number
+  }
   nav?: {
     children?: {
       link: string
@@ -15,12 +21,24 @@ export interface HeaderConfig {
 }
 
 export interface FooterConfig {
-  html?: string
-  nav?: {
-    link: string
-    text: string
+  columns?: {
+    heading?: string
+    rows: {
+      icon?: 'github'
+      parts: {
+        link?: string
+        text: string
+      }[]
+    }[]
   }[]
+  logo?: {
+    height: number
+    src: string
+    width: number
+  }
+  note?: string
   since?: string
+  slogan?: string
 }
 
 export interface DateConfig { locales: string, options: Intl.DateTimeFormatOptions }
