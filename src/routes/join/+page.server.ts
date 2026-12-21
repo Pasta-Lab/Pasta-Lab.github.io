@@ -1,5 +1,6 @@
+import { openings } from '$lib/server/data'
+import { blocks } from '$lib/server/data/blocks'
+
 import type { PageServerLoad } from './$types'
 
-import { openings } from '$lib/server/data'
-
-export const load: PageServerLoad = () => ({ openings: openings() })
+export const load: PageServerLoad = () => ({ blocks: blocks(openings(), { description: 'inline' }) })

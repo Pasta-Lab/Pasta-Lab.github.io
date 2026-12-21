@@ -1,9 +1,9 @@
-import type { PageServerLoad } from './$types'
-
 import { home } from '$lib/config/general'
-import { people } from '$lib/server/data'
+import { news, people } from '$lib/server/data'
 import { photoPath, STYLES } from '$lib/server/data/lab.js'
-import { blockMd } from '$lib/server/data/md.js'
+import { blockMd, inlineMd } from '$lib/server/data/md.js'
+
+import type { PageServerLoad } from './$types'
 
 interface Member {
   affiliation?: string
@@ -38,6 +38,7 @@ export const load: PageServerLoad = () => {
   return {
     contact: home.contact?.body.trim() ? { html: blockMd(home.contact.body) as string, title: home.contact.title } : null,
     former: pictured(former),
+    news: (news() as { date: string, text: string }[]).map(item => ({ date: item.date, html: inlineMd(item.text) as string })),
     people: [
       ...faculty
         .filter(member => member.avatar || member.photo)

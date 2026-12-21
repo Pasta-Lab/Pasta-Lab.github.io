@@ -1,4 +1,5 @@
 <script lang='ts'>
+  import DataBlocks from '$lib/components/data_blocks.svelte'
   import Head from '$lib/components/head.svelte'
 
   import type { PageData } from './$types'
@@ -8,6 +9,4 @@
 
 <Head page={{ path: '/news/', title: 'News' }} />
 
-<h1>News</h1>
-
-<pre>{JSON.stringify(data, null, 2)}</pre>
+<DataBlocks blocks={data.blocks} />

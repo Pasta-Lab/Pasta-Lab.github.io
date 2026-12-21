@@ -29,7 +29,10 @@ export interface HeaderConfig {
 
 export interface FooterConfig {
   columns?: {
-    heading?: string
+    heading?: {
+      icon?: string
+      text?: string
+    }[]
     rows: {
       icon?: string
       parts: {
@@ -44,6 +47,7 @@ export interface FooterConfig {
 }
 
 export interface ProfileConfig {
+  line?: string
   links?: {
     icon?: string
     link: string
@@ -62,11 +66,26 @@ export interface HomeConfig {
     title: string
   }
   former?: string
+  more?: string
+  news?: string
   people?: string
   sections?: {
     body: string
     title: string
   }[]
+}
+
+export interface CollaboratorsConfig {
+  line?: string
+  sections?: {
+    items: { link: string, logo?: { size: number, src: string }, mark?: string, name: string, where?: string }[]
+    line?: string
+    title: string
+  }[]
+}
+
+export interface PublicationsConfig {
+  labels?: Record<string, string>
 }
 
 export interface DateConfig { locales: string, options: Intl.DateTimeFormatOptions }

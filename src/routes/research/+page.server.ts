@@ -1,5 +1,6 @@
+import { projects } from '$lib/server/data'
+import { blocks } from '$lib/server/data/blocks'
+
 import type { PageServerLoad } from './$types'
 
-import { projects } from '$lib/server/data'
-
-export const load: PageServerLoad = () => ({ projects: projects() })
+export const load: PageServerLoad = () => ({ blocks: blocks(projects(), { description: 'block', tagline: 'inline' }) })

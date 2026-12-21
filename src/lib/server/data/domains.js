@@ -16,9 +16,9 @@ export const DOMAINS = [
   { id: 'ai', label: 'AI', short: 'AI' },
   { id: 'sec', label: 'Security', short: 'Security' },
   { id: 'se', label: 'Software engineering', short: 'SE' },
-];
+]
 
-export const DOMAIN_IDS = DOMAINS.map((d) => d.id);
+export const DOMAIN_IDS = DOMAINS.map(d => d.id)
 
 /* Matched against the start of the `venue` field, first hit wins. */
 const VENUE_TABLE = [
@@ -27,24 +27,24 @@ const VENUE_TABLE = [
   [/^(ICSE|FSE|ASE|ISSTA|TOSEM|TSE)/i, ['se']],
   [/^(IEEE S&P|USENIX Security|NDSS|CCS|RAID|ASIACCS)/i, ['sec']],
   [/^(ICML|ICLR|NeurIPS|ACL|EMNLP|NAACL|LREC)/i, ['ai']],
-];
+]
 
 export function venueDomains(venue) {
-  const hit = VENUE_TABLE.find(([pattern]) => pattern.test(venue || ''));
-  return hit ? hit[1] : [];
+  const hit = VENUE_TABLE.find(([pattern]) => pattern.test(venue || ''))
+  return hit ? hit[1] : []
 }
 
 /* Domains for a parsed bib entry. Explicit field wins over the venue table. */
 export function domainsOf(entry) {
   const explicit = (entry.domain || '')
     .split(/[,\s]+/)
-    .map((d) => d.trim().toLowerCase())
-    .filter(Boolean);
-  const resolved = explicit.length ? explicit : venueDomains(entry.venue);
-  return resolved.filter((d) => DOMAIN_IDS.includes(d));
+    .map(d => d.trim().toLowerCase())
+    .filter(Boolean)
+  const resolved = explicit.length ? explicit : venueDomains(entry.venue)
+  return resolved.filter(d => DOMAIN_IDS.includes(d))
 }
 
 export function labelOf(id) {
-  const found = DOMAINS.find((d) => d.id === id);
-  return found ? found.label : id;
+  const found = DOMAINS.find(d => d.id === id)
+  return found ? found.label : id
 }

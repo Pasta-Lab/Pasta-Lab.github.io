@@ -16,19 +16,19 @@ export default {
   content: ['./src/**/*.{html,js,svelte,ts}'],
   daisyui: {
     themes: [
-      { light: { ...themes.lofi, ...square } },
-      { dark: { ...themes.black, ...square } },
+      { light: { ...themes.bumblebee, ...square, 'accent': 'oklch(59.02% 0.143 56.52)', 'secondary': 'oklch(58.39% 0.126 70.76)' } },
+      { dark: { ...themes.forest, ...square } },
     ],
   },
   darkMode: ['selector', '[data-theme="dark"]'],
   plugins: [typography, daisyui],
   theme: {
     extend: {
-      maxWidth: {
-        site: '70rem',
-      },
       fontFamily: {
         sans: ['Barlow', ...defaultTheme.fontFamily.sans],
+      },
+      maxWidth: {
+        site: '70rem',
       },
     },
   },

@@ -4,6 +4,7 @@
 
 @tailwind utilities;
 
-footer a {
-  @apply !no-underline hover:text-primary hover:!underline transition-all;
+main a:not(.btn):not(.card),
+footer a:not(.btn) {
+  @apply text-secondary !no-underline transition-all hover:text-accent hover:!underline;
 }

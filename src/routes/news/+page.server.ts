@@ -1,5 +1,6 @@
+import { news } from '$lib/server/data'
+import { blocks } from '$lib/server/data/blocks'
+
 import type { PageServerLoad } from './$types'
 
-import { news } from '$lib/server/data'
-
-export const load: PageServerLoad = () => ({ news: news() })
+export const load: PageServerLoad = () => ({ blocks: blocks(news(), { text: 'inline' }) })

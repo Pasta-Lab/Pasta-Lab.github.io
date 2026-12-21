@@ -66,6 +66,19 @@ function icons(): Plugin {
   }
 }
 
+function reload(): Plugin {
+  return {
+    handleHotUpdate({ file, server }) {
+      const path = relative(ROOT, file)
+      if (/^(?:data\/|src\/lib\/config\/|src\/lib\/server\/)/.test(path)) {
+        server.ws.send({ type: 'full-reload' })
+        return []
+      }
+    },
+    name: 'reload',
+  }
+}
+
 export default defineConfig({
   css: {
     postcss: {
@@ -76,6 +89,7 @@ export default defineConfig({
   plugins: [
     md2json(),
     icons(),
+    reload(),
     sveltekit(),
   ],
 })
