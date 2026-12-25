@@ -1,4 +1,4 @@
-import type { CollaboratorsConfig, DateConfig, FooterConfig, HeadConfig, HeaderConfig, HomeConfig, ProfileConfig, PublicationsConfig } from '$lib/types/general'
+import type { CollaboratorsConfig, DateConfig, FooterConfig, HeadConfig, HeaderConfig, HomeConfig, JoinConfig, ProfileConfig, PublicationsConfig } from '$lib/types/general'
 
 import { site } from '$lib/config/site'
 
@@ -44,8 +44,8 @@ export const header: HeaderConfig = {
   logo,
   nav: [
     {
-      link: '/research/',
-      text: 'Research',
+      link: '/projects/',
+      text: 'Projects',
     },
     {
       link: '/publications/',
@@ -112,7 +112,7 @@ export const home: HomeConfig = {
   people: 'People',
   sections: [
     {
-      body: 'PASTA Lab is a multi institutional lab with 3 PIs from Columbia, Tufts, and UCLA that focuses on the intersection of PL, Security, and AI. In particular, we\'re interested in reasoning about software and systems security in a way that\'s actually practical to use (i.e. not just as research prototypes).\n\n- On the programming languages side, we build tools and foundations that are designed to let us reason about what programs actually do by studying semantics, type systems, program analysis, compilation, and verification.\n- On the security side, we use these foundational ideas and tools to analyze real software, including binaries, firmware, and smart contracts, in order to find vulnerabilities and understand how these systems can be exploited and defended, especially in today\'s AI accelerated world.\n- On the AI side, we build and evaluate models and agents for software engineering and security, and study how they can be used to integrate into our tools and workflows to make them more effective and usable in a practical manner, as well as studying the risks that come up when these systems become more widely deployed and trusted.\n\nMost of our work sits at the intersection of those three! We widely publish to top conferences in all three areas. Please check out our [publications](/publications/) and [projects](/research/) page for more details on our work, and [news](/news/) for the latest updates on our lab.\n\nIf you\'re interested in joining our lab or one of our projects, please check out our [join](/join/) page for more details on how to best contact us!',
+      body: 'PASTA Lab is a multi institutional lab with 3 PIs from Columbia, Tufts, and UCLA that focuses on the intersection of PL, Security, and AI. In particular, we\'re interested in reasoning about software and systems security in a way that\'s actually practical to use (i.e. not just as research prototypes).\n\n- On the programming languages side, we build tools and foundations that are designed to let us reason about what programs actually do by studying semantics, type systems, program analysis, compilation, and verification.\n- On the security side, we use these foundational ideas and tools to analyze real software, including binaries, firmware, and smart contracts, in order to find vulnerabilities and understand how these systems can be exploited and defended, especially in today\'s AI accelerated world.\n- On the AI side, we build and evaluate models and agents for software engineering and security, and study how they can be used to integrate into our tools and workflows to make them more effective and usable in a practical manner, as well as studying the risks that come up when these systems become more widely deployed and trusted.\n\nMost of our work sits at the intersection of those three! We widely publish to top conferences in all three areas. Please check out our [publications](/publications/) and [projects](/projects/) page for more details on our work, and [news](/news/) for the latest updates on our lab.\n\nIf you\'re interested in joining our lab or one of our projects, please check out our [join](/join/) page for more details on how to best contact us!',
       title: 'Our Work',
     },
     {
@@ -146,6 +146,21 @@ export const collaborators: CollaboratorsConfig = {
       title: 'Industry collaborators',
     },
   ],
+}
+
+export const join: JoinConfig = {
+  apply: {
+    body: 'Thanks for your interest in joining our lab! If you\'re interested, please send your CV and a few sentences on what exactly you want to work on, to whoever is closest to your domain of choice ([Zhuo Zhang](https://zzhang.xyz/), [Guannan Wei](https://continuation.passing.style/), [Robin Ding](https://robin-y-ding-columbia.github.io/)). Thereafter, apply to the graduate program of the school in question, and name the relevant PI on your application. Your email isn\'t an application! So please remember to submit an application.\n\nIf you are internal to the universities, please feel free to contact the relevant advisor in question with your CV and interests, or if you are interested in working with a specific PhD student who is open to mentoring please contact them.',
+    title: 'How to Apply',
+  },
+  faq: {
+    body: '',
+    title: 'FAQ',
+  },
+  positions: {
+    body: '',
+    title: 'Positions',
+  },
 }
 
 export const publications: PublicationsConfig = {

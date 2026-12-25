@@ -84,6 +84,12 @@ export interface CollaboratorsConfig {
   }[]
 }
 
+export interface JoinConfig {
+  apply: { body: string, title: string }
+  faq: { body: string, title: string }
+  positions: { body: string, title: string }
+}
+
 export interface PublicationsConfig {
   labels?: Record<string, string>
 }

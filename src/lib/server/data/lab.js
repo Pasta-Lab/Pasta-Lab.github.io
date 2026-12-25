@@ -14,9 +14,7 @@ export function isPi(name) {
 }
 
 export const STYLES = [
-  { id: 'chibi-v2', label: 'Chibi' },
-  { id: 'lego', label: 'Brick' },
-  { id: 'minecraft', label: 'Voxel' },
+  { id: 'photo', label: 'Photo' },
 ]
 
 export function photoPath(stem, styleId) {

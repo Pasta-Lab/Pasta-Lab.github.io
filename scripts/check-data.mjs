@@ -216,7 +216,6 @@ for (const person of faculty) {
   const at = `data/people.md [${person?.name}]`
   checkFields(at, person, {
     affiliation: ['string', true],
-    avatar: ['string', false],
     department: ['string', false],
     github: ['url', false],
     interests: ['string', false],
@@ -226,9 +225,6 @@ for (const person of faculty) {
     scholar: ['url', false],
     website: ['url', true],
   })
-  if (typeof person?.avatar === 'string' && !asset(`static/assets/people/${person.avatar}`)) {
-    fail(at, `avatar not found: static/assets/people/${person.avatar}`)
-  }
   if (typeof person?.photo !== 'string')
     continue
   for (const style of STYLES) {

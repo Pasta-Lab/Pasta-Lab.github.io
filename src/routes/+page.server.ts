@@ -7,7 +7,6 @@ import type { PageServerLoad } from './$types'
 
 interface Member {
   affiliation?: string
-  avatar?: string
   github?: string
   name: string
   photo?: string
@@ -30,8 +29,10 @@ const card = (member: Member, photo: string) => ({
   title: member.role ?? member.affiliation ?? '',
 })
 
+const generic = '/assets/people/generic.svg'
+
 const pictured = (members: Member[]) =>
-  members.filter(member => member.photo).map(member => card(member, `/assets/people/${member.photo}`))
+  members.map(member => card(member, member.photo ? `/assets/people/${member.photo}` : generic))
 
 export const load: PageServerLoad = () => {
   const { faculty, former, students } = people() as { faculty: Member[], former: Member[], students: Member[] }
@@ -41,8 +42,7 @@ export const load: PageServerLoad = () => {
     news: (news() as { date: string, text: string }[]).map(item => ({ date: item.date, html: inlineMd(item.text) as string })),
     people: [
       ...faculty
-        .filter(member => member.avatar || member.photo)
-        .map(member => card(member, member.avatar ? `/assets/people/${member.avatar}` : photoPath(member.photo, STYLES[0].id))),
+        .map(member => card(member, member.photo ? photoPath(member.photo, STYLES[0].id) : generic)),
       ...pictured(students),
     ],
     sections: (home.sections ?? [])
