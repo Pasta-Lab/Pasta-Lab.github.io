@@ -1,6 +1,10 @@
 <script lang='ts'>
   import Head from '$lib/components/head.svelte'
   import { collaborators } from '$lib/config/general'
+
+  import type { PageData } from './$types'
+
+  export let data: PageData
 </script>
 
 <Head page={{ path: '/collaborators/', title: 'Collaborators' }} />
@@ -10,6 +14,9 @@
     <h1 class='text-4xl font-bold'>Collaborators</h1>
     {#if collaborators.line}
       <p class='mt-4 text-lg leading-relaxed text-base-content/80'>{collaborators.line}</p>
+    {/if}
+    {#if data.contact}
+      <p class='mt-4 whitespace-pre-line text-lg leading-relaxed text-base-content/80'>{@html data.contact}</p>
     {/if}
   </section>
   {#each collaborators.sections ?? [] as section, index}

@@ -8,6 +8,8 @@ const links = {
   tupl: { icon: 'lucide:globe', link: 'https://tupl.cs.tufts.edu/', text: 'TuPL' },
 }
 
+const emails = '- Zhuo Zhang (zz@cs.columbia.edu)\n- Guannan Wei (guannan.wei@tufts.edu)\n- Yangruibo (Robin) Ding (yrbding@cs.ucla.edu)'
+
 const logo = {
   height: 26,
   src: '/assets/brand/mark-128.webp',
@@ -91,6 +93,13 @@ export const footer: FooterConfig = {
       ],
     },
   ],
+  credit: [
+    { text: 'Inspired by the ' },
+    { link: 'https://hexhive.epfl.ch', text: 'hexhive' },
+    { text: ' and ' },
+    { link: 'https://plum-umd.github.io', text: 'plum' },
+    { text: ' sites' },
+  ],
   note: 'Columbia University, Tufts University, and UCLA',
   slogan: site.subtitle,
 }
@@ -120,13 +129,14 @@ export const home: HomeConfig = {
       title: 'Topics of Study',
     },
     {
-      body: '',
+      body: '**Where can I find your tools and benchmarks?** At our [Github](https://github.com/Pasta-Lab)!\n\n**How can I join?** Please see our [Join Us](/join/) page! Most often, it will be with the individual PI at a university.\n\n**How does this relate to PastaCTF? Can I compete for a particular team?** Each of our universities has it\'s own CTF scene, and you likely want to [check](https://cucyber.cs.columbia.edu/) [them](https://ctftime.org/team/285168/) [out](https://pbr.acmcyber.com/) at those links!',
       title: 'FAQ',
     },
   ],
 }
 
 export const collaborators: CollaboratorsConfig = {
+  contact: `If you (group, researcher, or company) are interested in working with us, please email one of the PIs on the main page at these addresses:\n${emails}\n\nIf you are interested in working with us on PastaCTF, please instead contact [here](mailto:jt3709@columbia.edu)`,
   line: 'Thanks to our collaborators and all those we work with!',
   sections: [
     {
@@ -154,7 +164,7 @@ export const join: JoinConfig = {
     title: 'How to Apply',
   },
   faq: {
-    body: '',
+    body: `**Where do I email?**\n${emails}\n\n**Do you take undergraduate students, master\'s students, or visiting scholars?** Please shoot us an email if you\'re interested!\n\n**Should I email before applying/will I get a reply?** It depends on each professor\'s preferences, but generally please tell us more about yourself.`,
     title: 'FAQ',
   },
   positions: {

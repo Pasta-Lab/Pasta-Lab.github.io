@@ -16,7 +16,7 @@
       {#if project.authors}
         <p>{project.authors}</p>
       {/if}
-      <p>{@html project.tagline}</p>
+      <p class='text-base-content/60'>{@html project.tagline}</p>
       <div class='grid grid-cols-[1fr_auto_1fr] items-center gap-4'>
         <span class='col-start-2 text-sm text-accent'>{project.year}</span>
         <div class='flex flex-wrap justify-end gap-2'>

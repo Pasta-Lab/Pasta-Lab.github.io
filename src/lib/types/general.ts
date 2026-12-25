@@ -28,6 +28,10 @@ export interface HeaderConfig {
 }
 
 export interface FooterConfig {
+  credit?: {
+    link?: string
+    text: string
+  }[]
   columns?: {
     heading?: {
       icon?: string
@@ -76,6 +80,7 @@ export interface HomeConfig {
 }
 
 export interface CollaboratorsConfig {
+  contact?: string
   line?: string
   sections?: {
     items: { link: string, logo?: { size: number, src: string }, mark?: string, name: string, where?: string }[]

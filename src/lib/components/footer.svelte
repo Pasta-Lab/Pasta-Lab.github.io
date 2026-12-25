@@ -47,14 +47,21 @@
         {/each}
       </div>
     {/if}
-    <div>
-      {#if footerConfig.note}
-        <p>{footerConfig.note}</p>
+    <div class='grid w-full auto-cols-fr grid-flow-col gap-x-4'>
+      <div>
+        {#if footerConfig.note}
+          <p>{footerConfig.note}</p>
+        {/if}
+        <p>
+          Copyright © {footerConfig.since && footerConfig.since !== year ? `${footerConfig.since} - ${year}` : year}
+          {site.title}
+        </p>
+      </div>
+      {#if footerConfig.credit}
+        <p>
+          {#each footerConfig.credit as { link, text }}{#if link}<a class='font-medium' href={link} rel='noopener noreferrer' target='_blank'>{text}</a>{:else}{text}{/if}{/each}
+        </p>
       {/if}
-      <p>
-        Copyright © {footerConfig.since && footerConfig.since !== year ? `${footerConfig.since} - ${year}` : year}
-        {site.title}
-      </p>
     </div>
   </div>
 </footer>
