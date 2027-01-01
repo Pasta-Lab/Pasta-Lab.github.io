@@ -8,7 +8,7 @@ a Markdown link when they have a homepage:
     - [Someone](https://their.site) | Their University | co-advised with [Name](https://example.com)
 
 Faculty keys: role, affiliation, department, photo, website, scholar, github.
-`photo` is the file stem in assets/people/, without the style suffix. Each PI
+`photo` is the file stem in static/assets/people/, without the style suffix. Each PI
 needs all three styles present: <stem>-chibi-v2.webp, <stem>-lego.webp and
 <stem>-minecraft.webp.
 
